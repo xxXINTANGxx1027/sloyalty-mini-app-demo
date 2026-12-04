@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>S Loyalty · 娱乐小程序演示</title>
+<title>Play Girl · AI 短剧</title>
 <meta name="theme-color" content="#140C13">
 <link rel="icon" href="assets/logo/sloyalty-icon.png">
 <link rel="preload" as="image" href="assets/img/girl-bunny-v3.webp" fetchpriority="high">
 <link rel="preload" as="image" href="assets/img/girl-bunny-v3.webp">
 <link rel="preload" as="image" href="assets/img/girl-neko-v3.webp">
-<link rel="preload" as="image" href="assets/img/drama-1.webp?v=2">
+<link rel="preload" as="image" href="assets/img/drama-1b.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600&display=swap" rel="stylesheet">
@@ -1623,7 +1623,7 @@ body{
 .shutter span{width:50px;height:50px;border-radius:50%;background:rgba(255,255,255,.9)}
 /* 涂防晒 */
 .sunbox{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line);touch-action:none}
-.sunbox img{display:block;width:100%;height:auto;max-height:52vh;object-fit:cover}
+.sunbox img{display:block;width:100%;height:auto;aspect-ratio:800/1193;max-height:52vh;object-fit:cover}   /* 图没下载完也先占好位置：不然框高 0，点不到她，下载完画面还会跳 */
 .spot{position:absolute;width:52px;height:52px;border-radius:50%;transform:translate(-50%,-50%);
   border:2px solid rgba(230,206,165,.95);background:rgba(217,203,178,.2);
   box-shadow:0 0 16px rgba(230,206,165,.8);animation:spotPulse 1.5s var(--e3) infinite}
@@ -1632,6 +1632,8 @@ body{
   transform:scale(0);transform-origin:center;transition:transform .14s linear}
 .spot.done{animation:none;border-color:#F3EDE2}
 .spot.done i{transform:scale(1)}
+.sunbox .spot{z-index:2}
+video.clip{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;pointer-events:none}
 @keyframes beat{0%,100%{transform:scale(1)}30%{transform:scale(1.26)}}
 /* ---------- 私密相册 ---------- */
 .alb{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -2843,6 +2845,164 @@ img.gi{object-fit:contain;display:inline-block;vertical-align:middle;filter:drop
 .dz-btns{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:8px;margin-top:4px}
 .dz-btns .btn{height:42px}.dz-btns .btn[disabled]{opacity:.45}
 @media (max-height:760px){.dz-stage{height:24vh;min-height:140px}.dz-mid{min-height:54px;margin-top:6px}.dz-hand{height:84px}}
+/* ===== 折叠屏 / 平板（触屏且宽于 500）：不显示手机外框，全屏铺满；首页舞台满宽，内容列居中限宽 ===== */
+@media (pointer:coarse) and (min-width:501px){
+  body{display:block !important;overflow:hidden;background:#0B0609}
+  #bd-brand,#backdrop{display:none !important}
+  #phone{width:100% !important;height:100vh !important;height:100dvh !important;max-height:none !important;border-radius:0 !important;box-shadow:none !important}
+  #phone::before{display:none !important}
+  #bar{padding-left:max(18px,calc((100% - 640px) / 2)) !important;padding-right:max(18px,calc((100% - 640px) / 2)) !important;padding-top:max(14px,env(safe-area-inset-top)) !important}
+  #tabs{padding-left:max(8px,calc((100% - 640px) / 2)) !important;padding-right:max(8px,calc((100% - 640px) / 2)) !important}
+  #stage > *:not(.stg){max-width:640px;margin-left:auto !important;margin-right:auto !important}
+  #sheet{left:50% !important;right:auto !important;width:min(100%,640px);margin-left:calc(min(100%,640px) / -2)}
+  .stg-say{max-width:min(70%,420px) !important}
+}
+/* ===== 圣诞祝福 ===== */
+.xm-entry{position:relative;display:flex;align-items:stretch;margin-top:14px;min-height:132px;border-radius:18px;overflow:hidden;text-decoration:none;
+  background:linear-gradient(110deg,#5A0A12 0%,#2A0508 60%,#120A0F 100%);border:1px solid rgba(199,147,56,.45);-webkit-mask-image:-webkit-radial-gradient(white,black)}
+.xm-entry::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(2px 2px at 20% 30%,#fff,transparent),radial-gradient(2px 2px at 60% 20%,#fff,transparent),radial-gradient(1.5px 1.5px at 80% 70%,#fff,transparent),radial-gradient(1.5px 1.5px at 40% 80%,#fff,transparent);opacity:.7}
+.xm-ev{position:relative;flex:0 0 38%;overflow:hidden}
+.xm-ev .ph,.xm-ev .lv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.xm-et{flex:1;display:flex;flex-direction:column;justify-content:center;gap:3px;padding:12px 14px}
+.xm-et em{align-self:flex-start;font-style:normal;font-size:10.5px;font-weight:900;color:#211809;background:linear-gradient(180deg,#DEC08C,#C79338);padding:2px 8px;border-radius:8px}
+.xm-et b{font-size:19px;font-weight:900;color:#F3EDE2}
+.xm-et small{font-size:11.5px;line-height:1.45;color:rgba(242,235,223,.8)}
+.xm-et u{display:flex;align-items:center;gap:2px;margin-top:4px;text-decoration:none;font-size:12.5px;font-weight:900;color:#D4AC66}
+.xm-et u svg{width:13px;height:13px;stroke:#D4AC66}
+.xm-me b{color:#FF8FA3 !important}.xm-me{border-color:rgba(255,120,140,.45) !important;background:linear-gradient(90deg,rgba(200,30,50,.25),rgba(200,30,50,.05)) !important}
+.xm-steps{display:flex;align-items:center;gap:4px;margin:4px 0 14px}
+.xm-steps span{display:flex;align-items:center;gap:5px;font-size:12.5px;font-weight:800;color:rgba(236,226,209,.45);white-space:nowrap}
+.xm-steps i{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:900;border:1.5px solid rgba(236,226,209,.35)}
+.xm-steps span.on{color:#D4AC66}.xm-steps span.on i{background:linear-gradient(180deg,#DEC08C,#C79338);color:#211809;border-color:transparent}
+.xm-steps span.ok{color:rgba(236,226,209,.8)}.xm-steps span.ok i{background:rgba(171,139,84,.25);border-color:transparent;color:#D4AC66}
+.xm-steps u{flex:1;height:1.5px;background:rgba(236,226,209,.2)}
+.xm-tip{font-size:12.5px;color:rgba(242,235,223,.75);margin:0 0 10px}
+.xm-girls{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.xm-g{position:relative;aspect-ratio:3/4;border-radius:16px;overflow:hidden;border:2px solid transparent;padding:0;cursor:pointer;background:#170D13}
+.xm-g .ph{position:absolute;inset:0;width:100%;height:100%}
+.xm-g b{position:absolute;left:0;right:0;bottom:0;padding:18px 10px 8px;font-size:15px;font-weight:900;color:#fff;text-align:left;background:linear-gradient(0deg,rgba(0,0,0,.8),transparent)}
+.xm-g.on{border-color:#D4AC66;box-shadow:0 0 0 3px rgba(190,166,124,.25)}
+.xm-g i{position:absolute;right:8px;top:8px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#D4AC66}
+.xm-g i img.gi{width:18px;height:18px;filter:brightness(0) opacity(.7)}
+.xm-f{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.xm-f>span{font-size:12.5px;font-weight:800;color:rgba(236,226,209,.8)}
+.xm-f input,.xm-f textarea{width:100%;box-sizing:border-box;padding:11px 12px;border-radius:12px;border:1px solid rgba(236,226,209,.25);background:rgba(255,255,255,.05);
+  color:#F6F1E9;font-size:16px;font-family:inherit}
+.xm-f textarea{min-height:58px;resize:none;margin-top:4px}
+.xm-seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.xm-seg button{height:38px;border-radius:12px;border:1px solid rgba(236,226,209,.25);background:rgba(255,255,255,.04);color:rgba(242,235,223,.85);font-weight:800;cursor:pointer}
+.xm-seg button.on{background:linear-gradient(180deg,#DEC08C,#C79338);color:#211809;border-color:transparent}
+.xm-m{display:flex;flex-direction:column;gap:3px;text-align:left;padding:10px 12px;border-radius:12px;border:1px solid rgba(236,226,209,.2);background:rgba(255,255,255,.04);
+  color:#F3EDE2;font-size:13.5px;line-height:1.45;cursor:pointer}
+.xm-m small{font-size:11.5px;color:rgba(242,235,223,.6)}
+.xm-m.on{border-color:#D4AC66;background:rgba(171,139,84,.12)}
+.xm-btns{display:grid;grid-template-columns:1fr 1.6fr;gap:9px}
+.xm-stage{position:relative;width:min(100%,calc(58vh * 9 / 16));aspect-ratio:9/16;margin:0 auto 12px;border-radius:18px;overflow:hidden;border:1.5px solid rgba(199,147,56,.5);background:#200808}
+.xm-stage canvas{width:100%;height:100%;display:block}
+.xm-gen{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:rgba(20,6,8,.88);transition:opacity .4s}
+.xm-gen.done{opacity:0;pointer-events:none}
+.xm-gen b{font-size:14px;color:#E5D7C0}
+.xm-gen i{width:60%;height:6px;border-radius:3px;background:rgba(255,255,255,.12);overflow:hidden}
+.xm-gen u{display:block;height:100%;width:0;background:linear-gradient(90deg,#DEC08C,#C79338);transition:width .09s linear}
+.xm-share{margin-bottom:10px}
+.xm-greet{display:flex;flex-direction:column;align-items:center;gap:12px;min-height:100vh;box-sizing:border-box;padding:64px 16px max(18px,env(safe-area-inset-bottom));
+  background:radial-gradient(80% 50% at 50% 30%,#4A0A12,#100406 75%)}
+.xm-greet canvas{display:block;height:min(calc(100vh - 230px),calc((100vw - 32px) * 16 / 9));max-height:760px;aspect-ratio:9/16;width:auto;border-radius:18px;border:1.5px solid rgba(199,147,56,.5);box-shadow:0 14px 40px rgba(0,0,0,.6)}
+.xg-c{width:min(100%,420px);display:flex;flex-direction:column;gap:9px}
+.xg-c b{font-size:14px;color:#E5D7C0;text-align:center;text-shadow:0 1px 4px #000}
+/* ===== v2 · Play Girl 前台 ===== */
+.pg-logo{display:inline-flex;align-items:baseline;gap:3px;font-weight:900;letter-spacing:.01em}
+.pg-logo b{font-size:22px;color:#fff;font-family:"Helvetica Neue",Arial,sans-serif}
+.pg-logo i{font-style:italic;font-size:22px;font-family:Georgia,"Times New Roman",serif;background:linear-gradient(90deg,#FF7EB3,#FF4F7B);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pg-login{margin-left:auto;height:34px;padding:0 14px;border-radius:17px;border:0;font-weight:900;font-size:13px;color:#fff;background:linear-gradient(180deg,#FF6B9A,#E8346A);cursor:pointer}
+.pg{padding:0 0 24px}
+.pg-hero{position:relative;display:block;height:min(66vh,560px);overflow:hidden;text-decoration:none}
+.pg-hero .ph,.pg-hero .lv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pg-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,6,8,.55) 0%,rgba(10,6,8,0) 22%,rgba(10,6,8,0) 45%,#0D070A 100%)}
+.pg-ht{position:absolute;left:18px;right:18px;bottom:18px;display:flex;flex-direction:column;gap:6px}
+.pg-ht em{align-self:flex-start;font-style:normal;font-size:11px;font-weight:900;color:#fff;background:#E8346A;padding:3px 9px;border-radius:8px}
+.pg-ht b{font-size:30px;font-weight:900;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.6)}
+.pg-ht small{font-size:12.5px;line-height:1.5;color:rgba(255,255,255,.8)}
+.pg-tags{display:flex;flex-wrap:wrap;gap:6px}
+.pg-tags i{font-style:normal;font-size:11px;font-weight:800;color:#fff;padding:3px 9px;border-radius:8px;background:rgba(255,255,255,.14)}
+.pg-tags i.free{background:rgba(255,79,123,.25);color:#FF9BBA}
+.pg-ht u{align-self:stretch;display:flex;align-items:center;justify-content:center;gap:6px;height:48px;margin-top:8px;border-radius:24px;text-decoration:none;
+  font-size:16px;font-weight:900;color:#fff;background:linear-gradient(180deg,#FF6B9A,#E8346A);box-shadow:0 8px 22px -6px rgba(232,52,106,.8)}
+.pg-ht u img.gi{filter:brightness(0) invert(1) !important;width:18px;height:18px}
+.pg-sec{display:flex;align-items:baseline;gap:8px;margin:18px 18px 10px}
+.pg-sec b{font-size:17px;font-weight:900;color:#fff}.pg-sec small{font-size:11.5px;color:rgba(255,255,255,.55)}
+.pg-player+div .pg-sec{margin-left:0;margin-right:0}
+.pg-eps{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:0 18px}
+.pg-player+div .pg-eps{margin:0}
+.pg-ep{display:flex;align-items:center;gap:8px;padding:11px 12px;border-radius:12px;text-decoration:none;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08)}
+.pg-ep b{font-size:15px;font-weight:900;color:#FF7EB3}.pg-ep span{flex:1;min-width:0;font-size:12.5px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pg-ep em{display:flex;align-items:center;gap:2px;font-style:normal;font-size:11px;font-weight:800;color:#FF9BBA}
+.pg-ep em img.gi,.pg-ep em .ic{width:12px;height:12px}
+.pg-ep.lk{opacity:.6}.pg-ep.lk b{color:rgba(255,255,255,.6)}.pg-ep.lk em{color:rgba(255,255,255,.6)}
+.pg-ep.on{border-color:#FF4F7B;background:rgba(255,79,123,.14)}
+.pg-more{display:flex;flex-direction:column;gap:9px;margin:0 18px}
+.pg-card{position:relative;display:flex;align-items:center;gap:12px;padding:8px;border-radius:14px;text-decoration:none;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08)}
+.pg-card .ph{width:64px;height:64px;border-radius:10px;overflow:hidden;flex:0 0 auto;filter:blur(1.5px) brightness(.85)}
+.pg-card span{flex:1;display:flex;flex-direction:column;gap:2px}.pg-card b{font-size:14.5px;color:#fff}.pg-card small{font-size:11.5px;color:rgba(255,255,255,.6)}
+.pg-card>i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:rgba(255,79,123,.2);margin-right:4px}
+.pg-card>i img.gi,.pg-card>i .ic{width:16px;height:16px}
+.pg-cta{margin:18px 18px 0;width:calc(100% - 36px) !important;background:linear-gradient(180deg,#FF6B9A,#E8346A) !important;color:#fff !important}
+.pg-cta img.gi{filter:brightness(0) invert(1) !important}
+.pg-reg{display:flex;flex-direction:column;gap:4px}
+.pg-perks{list-style:none;margin:0 0 12px;padding:12px;border-radius:14px;background:rgba(255,79,123,.1);display:flex;flex-direction:column;gap:8px}
+.pg-perks li{display:flex;align-items:center;gap:8px;font-size:13.5px;color:#FFE3EC}.pg-perks img.gi{width:18px;height:18px}
+.pg-agree{display:flex;align-items:center;gap:8px;font-size:12.5px;color:rgba(255,255,255,.75);margin:2px 0 6px}
+.pg-welcome{position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+  background:radial-gradient(70% 50% at 50% 45%,#271D0B,#0B0609 75%);animation:pgIn .35s ease-out;transition:opacity .5s}
+.pg-welcome img{width:min(60vw,240px)}.pg-welcome b{font-size:20px;color:#E5D7C0}.pg-welcome small{font-size:13px;color:rgba(236,226,209,.7)}
+.pg-welcome i{width:160px;height:4px;border-radius:2px;background:rgba(255,255,255,.12);overflow:hidden;margin-top:8px}
+.pg-welcome u{display:block;height:100%;width:0;background:linear-gradient(90deg,#DEC08C,#C79338);animation:pgLoad 1.6s ease-in-out forwards}
+.pg-welcome.out{opacity:0}
+@keyframes pgLoad{to{width:100%}}
+
+/* v62 前台：免费试玩一局 */
+.pg-games{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:0 18px}
+.pg-gm{display:flex;flex-direction:column;align-items:center;gap:5px;text-decoration:none;min-width:0}
+.pg-gm .ph{width:100%;aspect-ratio:1;border-radius:14px;overflow:hidden;background:rgba(255,255,255,.06)}
+.pg-gm img{width:100%;height:100%;object-fit:cover;display:block}
+.pg-gm b{font-size:12px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.pg-gm em{font-style:normal;font-size:10.5px;color:#FF8FC0;display:flex;align-items:center;gap:2px}
+.pg-gm em .ic{width:11px;height:11px}
+.pg-trialend{display:flex;flex-direction:column;align-items:center;text-align:center;padding:26px 22px}
+.pg-trialend .ph{width:132px;height:132px;border-radius:50%;overflow:hidden;border:2px solid #FF6FAE}
+.pg-trialend b{font-size:22px;color:#fff;margin-top:14px}
+.pg-trialend p{font-size:14px;color:rgba(255,255,255,.75);margin:8px 0 18px;line-height:1.55}
+
+/* v62 圣诞：放上你的照片 */
+.xm-me{display:flex;align-items:center;gap:12px;margin:14px 0;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.05);border:1px dashed rgba(230,206,165,.45);cursor:pointer}
+.xm-up{width:56px;height:56px;border-radius:12px;overflow:hidden;flex:0 0 auto;display:grid;place-items:center;background:rgba(215,25,47,.25)}
+.xm-up img{width:100%;height:100%;object-fit:cover}.xm-up .ic{width:26px;height:26px}
+.xm-me b{font-size:14px}.xm-me small{display:block;font-size:11.5px;color:var(--tx2);margin-top:2px}
+
+/* v69 AI 圣诞视频 */
+.xm-stage .xm-aiv,.xm-greet .xm-aiv{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:16px;background:#000;display:block}
+.xm-stage .unmute{top:auto;right:auto;left:50%;bottom:64px;transform:translateX(-50%);white-space:nowrap}
+.xm-gen small{display:block;font-size:12px;color:rgba(255,255,255,.75);margin:6px 0 2px;text-align:center}
+
+/* v71 圣诞入口：前台横幅 + 首页快捷栏 */
+.pg-xm{margin:16px 18px 0;cursor:pointer}
+.stg-rail .stg-xm{color:#E5D7C0}.stg-rail img.xmi{padding:0 !important;width:42px !important;height:42px !important;object-fit:cover;object-position:50% 12%;border:2px solid #E8303A;box-sizing:border-box}
+
+/* v73 圣诞：一键用演示照片制作 */
+button.xm-me{width:100%;text-align:left;color:inherit;font:inherit}
+.xm-me .tbtn{white-space:nowrap;flex:none}
+.xm-me .xm-up img{object-position:50% 20%}
+
+/* v74 圣诞分享：4 个按钮平均分满一行 */
+.xm-share{grid-template-columns:repeat(4,1fr) !important;gap:8px !important;margin:14px 0 12px}
+.xm-share .shbtn{min-width:0;padding:12px 2px 10px;gap:6px;font-size:11.5px;font-weight:600;white-space:nowrap;letter-spacing:-.1px}
+.xm-share .shbtn i{width:44px;height:44px;margin:0 auto}
+
+/* v74 模板视频上的祝福字卡 */
+.xm-vw{position:relative;width:100%}
+.xm-ov{position:absolute;inset:0;width:100%;height:100%;border-radius:16px;pointer-events:none}
+.xm-vw+.unmute,.xm-stage+.unmute{position:relative;top:auto;bottom:auto;left:auto;right:auto;transform:none;display:flex;width:max-content;margin:0 auto 12px;white-space:nowrap}
 
 /* ===== S Loyalty 玫瑰粉皮肤覆盖层 ===== */
 .btn-gold,.btn-pri{background:linear-gradient(180deg,#F27FA4 0%,#E35C87 50%,#BE3B6D 100%) !important;color:#fff !important;
@@ -2867,6 +3027,7 @@ img.gi{object-fit:contain;display:inline-block;vertical-align:middle;filter:drop
 <div id="backdrop" aria-hidden="true"></div>
 <div id="bd-brand">
   <img id="bd-logo" src="assets/logo/sloyalty-row.png" alt="S Loyalty" onerror="this.style.display='none'">
+  <span id="bd-pg" class="pg-logo" style="display:none;font-size:30px"><b>Play</b><i>Girl</i></span>
   <div id="bd-rule"></div>
   <div id="bd-note">娱乐小程序 · 可点击演示<br>Entertainment Mini App Demo</div>
 </div>
@@ -2930,7 +3091,7 @@ img.gi{object-fit:contain;display:inline-block;vertical-align:middle;filter:drop
 
 <script>
 /* 自动更新：GitHub Pages 会缓存页面约 10 分钟；发现线上有新版就换个地址重新打开，避免看到旧版 */
-const APP_VER = "v60";
+const APP_VER = "v85";
 (function(){
   if(location.protocol === "file:") return;
   fetch(location.pathname + "?vchk=" + Date.now(), { cache:"no-store" }).then(r => r.text()).then(t => {
@@ -3045,13 +3206,13 @@ const BOND = {
 
 const DRAMAS = [
   { id:"d1", title:"午夜来电", en:"Midnight Call", tag:"都市 · 职场", initial:"午",
-    poster:"assets/img/drama-1.webp?v=2", video:"assets/video/drama-1.mp4?v=2",
+    poster:"assets/img/drama-1b.webp", video:"assets/video/drama-1b.mp4",
     desc:"凌晨一点，整层楼只剩她还在加班。一通陌生来电，是三年前说过再见的人。六集说完一段没讲完的话。",
     eps:["陌生号码","她还在那间房","第三通","旧录音","雨停之前","最后一次来电"] }
 ];
 
 /* ---------- state ---------- */
-const KEY = "sloyalty.demo.v1";
+const KEY = "sloyalty.demo.v2";
 const today = () => new Date().toISOString().slice(0,10);
 
 function fresh(){
@@ -3091,6 +3252,8 @@ function migrateGirls(s){
   delete s.chats; delete s.chatXp; delete s.extra;   /* 聊天与每日计分局都已下线 */
 }
 let S = load();
+/* demo：每次打开（含刷新）都是全新用户，从 Play Girl 前台开始；网址带 ?keep 才保留进度（测试用） */
+if(!/[?&]keep\b/.test(location.search)){ try { localStorage.removeItem(KEY); } catch(e){} S = load(); }
 function load(){
   let s;
   try { s = JSON.parse(localStorage.getItem(KEY)); } catch(e){ s = null; }
@@ -3232,7 +3395,11 @@ function reward(label, pts, xp, gid){
   save(); bumpChips(); bumpBonds();
   flyReward(pts, xp);
   rewardToast(label, pts, xp, g);
-  if(up) setTimeout(() => levelSheet(g, up), 820);
+  if(up) setTimeout(function show(){
+    const v = $("#stgVid") || $("#gVid");
+    if(v && v._dance) return setTimeout(show, 400);   // 送礼后她在跳舞：跳完再弹升级，不挡住她（跳舞最多 9 秒就会换回）
+    levelSheet(g, up);
+  }, 820);
   return up;
 }
 const addPts = (n, label) => reward(label, n, 0);
@@ -3247,6 +3414,14 @@ function bumpBonds(){
     if(nm) nm.textContent = b.max ? "已满级" : `${b.xp} / ${b.next}`;
     if(fi){ fi.style.transform = `scaleX(${b.pct})`; pulseOnce(fi.parentElement, "swept", 980); }
   });
+  /* 首页舞台 HUD 不是 bondBar，单独就地更新（不重画页面，视频不会重播/跳动） */
+  const hud = $("#hStage .stg-id");
+  if(hud){
+    const b = bondOf(girl().id), em = hud.querySelector("em"), u = hud.querySelector(".stg-bar u"), sm = hud.querySelector(".stg-bar small");
+    if(em) em.textContent = `Lv.${b.lv} ${b.name}`;
+    if(u) u.style.width = Math.round(b.pct * 100) + "%";
+    if(sm) sm.textContent = "亲密 " + b.xp;
+  }
 }
 function bondBar(gid, cls = ""){
   const b = bondOf(gid);
@@ -3596,6 +3771,9 @@ function closeSheet(){
   const sh = $("#sheet");
   sh.classList.remove("on"); sh.setAttribute("aria-hidden","true");
   $("#veil").classList.remove("on"); sheetOpen = false;
+  // 弹窗里的输入框获得焦点时，手机浏览器会把整个 app 往上卷；关掉时复位，免得弹窗边缘露在底部导航上
+  if(sh.contains(document.activeElement)) document.activeElement.blur();
+  const app = sh.closest(".app"); if(app) app.scrollTop = 0;
 }
 $("#veil").addEventListener("click", closeSheet);
 document.addEventListener("keydown", e => {
@@ -3714,11 +3892,115 @@ function watchVids(){
     });
   }).observe(st, { childList:true, subtree:true });
 })();
+
+/* ============================================================
+   v2 · 干净版前台「Play Girl」：未注册只能看短剧前 2 集，点其他任何东西都弹注册
+   ============================================================ */
+const PG_FREE = 2, PG_OK = ["front", "pg", "greet", "join", "game"];
+const pgLogo = `<span class="pg-logo"><b>Play</b><i>Girl</i></span>`;
+function pgGate(why){
+  const sh = sheet({
+    title:"注册 Play Girl", sub:why || "注册后解锁全部剧集和会员专区",
+    body:`<div class="pg-reg">
+      <ul class="pg-perks"><li>${ico("i-film")}全部 AI 短剧随便看</li><li>${ico("i-heart")}专属女友陪你聊天、玩游戏</li><li>${ico("i-game")}互动小游戏不限次数</li></ul>
+      <label class="xm-f"><span>手机号码</span><input id="pgTel" type="tel" inputmode="tel" maxlength="15" placeholder="例如 012-345 6789"></label>
+      <label class="xm-f"><span>昵称</span><input id="pgNick" maxlength="12" placeholder="想让她怎么叫你"></label>
+      <label class="pg-agree"><input type="checkbox" id="pgAgree" checked> 我已年满 18 岁，并同意用户协议</label>
+      <p class="sm" style="color:var(--tx2)">演示版：资料只存在这台手机，不会发送到任何地方。</p></div>`,
+    foot:`<button class="btn btn-pri btn-w" id="pgReg" data-free>${ico("i-sparkle")}注册并进入</button>
+      <button class="btn btn-gh btn-w" id="pgQuick" data-free style="margin-top:9px">${ico("i-user")}演示账号 · 直接登录</button>`
+  });
+  sh.querySelector("#pgReg").onclick = () => {
+    const tel = sh.querySelector("#pgTel").value.replace(/\D/g, ""), nick = sh.querySelector("#pgNick").value.trim();
+    if(tel.length < 8){ toast("请填写手机号码", "i-user"); sh.querySelector("#pgTel").focus(); return; }
+    if(!sh.querySelector("#pgAgree").checked){ toast("请先确认年满 18 岁", "i-user"); return; }
+    enter(nick);
+  };
+  sh.querySelector("#pgQuick").onclick = () => enter(sh.querySelector("#pgNick").value.trim());   // demo：不用填资料直接进
+  function enter(nick){
+    S.registered = true; if(nick) S.nick = nick; save(); closeSheet();
+    const w = document.createElement("div"); w.className = "pg-welcome";
+    w.innerHTML = `<img src="assets/logo/sloyalty-row.png" alt="S Loyalty"><b>欢迎加入${nick ? "，" + esc(nick) : ""}</b><small>正在进入会员专区…</small><i><u></u></i>`;
+    document.body.appendChild(w);
+    setTimeout(() => { w.classList.add("out"); location.hash = "#home"; render(); if(!S.coached) setTimeout(() => { try { startCoach(); } catch(e){} }, 500); }, 1700);
+    setTimeout(() => w.remove(), 2300);
+  }
+}
+/* 未注册时：除了标了 data-free 的，点任何按钮 / 链接都弹注册 */
+document.addEventListener("click", e => {
+  if(S.registered) return;
+  const el = e.target.closest("a,button,[data-tab],[role=button]");
+  if(!el || el.closest("[data-free]") || el.closest("#sheet")) return;
+  e.preventDefault(); e.stopPropagation(); pgGate();
+}, true);
+ROUTES.front = { view(){
+  const d = DRAMAS[0];
+  return {
+    flush:true, ghost:true, noTabs:true,
+    bar:`${pgLogo}<button class="pg-login" data-free id="pgLogin">登录 / 注册</button>`,
+    html:`<section class="pg">
+      <a class="pg-hero" href="#pg/1" data-free data-od-id="pg-hero">
+        ${phImg(d.poster, d.initial, d.title, "", "50% 4%")}<video class="lv" style="object-position:50% 4%" src="${d.video}" poster="${d.poster}" muted autoplay loop playsinline preload="metadata"></video>
+        <span class="pg-shade"></span>
+        <span class="pg-ht"><em>AI 短剧 · 本周热播</em><b>${esc(d.title)}</b><small>${esc(d.desc)}</small>
+          <span class="pg-tags">${d.tag.split("·").map(t => `<i>${esc(t.trim())}</i>`).join("")}<i class="free">前 ${PG_FREE} 集免费</i></span>
+          <u>${ico("i-play")}免费看第 1 集</u></span>
+      </a>
+      <a class="xm-entry pg-xm" id="pgXm" role="button" tabindex="0" data-free>
+        <span class="xm-ev">${phImg(xmImg(girl("maid")), "", "", "", "50% 14%")}<video class="lv" src="${xmVid(girl("maid"))}" poster="${xmImg(girl("maid"))}" muted autoplay loop playsinline preload="metadata" onerror="this.remove()"></video></span>
+        <span class="xm-et"><em>限时 · 圣诞</em><b>圣诞祝福视频</b><small>放上你的照片，AI 生成你和她的圣诞合拍，发给朋友</small><u>${ico("i-lock")}注册后制作</u></span>
+      </a>
+      <div class="pg-sec"><b>选集</b><small>共 ${d.eps.length} 集 · 第 ${PG_FREE + 1} 集起注册解锁</small></div>
+      <div class="pg-eps">${d.eps.map((t, i) => { const k = i + 1, free = k <= PG_FREE;
+        return `<a class="pg-ep ${free ? "" : "lk"}" href="#pg/${k}" ${free ? "data-free" : ""}><b>${String(k).padStart(2, "0")}</b><span>${esc(t)}</span><em>${free ? "免费" : ico("i-lock") + "注册"}</em></a>`; }).join("")}</div>
+      <div class="pg-sec"><b>注册后还能玩</b><small>会员专区</small></div>
+      <div class="pg-more">
+        ${[["她在等你", "4 位 AI 女友，陪你聊天、换装", girl("bunny").v3], ["更多 AI 短剧", "全部剧集随便看，每周上新", girl("neko").v3], ["圣诞祝福视频", "和她一起出镜，发给朋友", girl("maid").v3]]
+          .map(([t, s2, img]) => `<a class="pg-card" href="#girls">${phImg(img, "", t, "", "50% 15%")}<span><b>${t}</b><small>${s2}</small></span><i>${ico("i-lock")}</i></a>`).join("")}
+      </div>
+      <button class="btn btn-pri btn-w pg-cta" id="pgCta">${ico("i-sparkle")}免费注册 · 解锁全部</button>
+    </section>`,
+    after(root){ $("#pgLogin").onclick = () => pgGate("注册 / 登录后解锁全部剧集");
+      $("#pgXm").onclick = () => pgGate("注册后放上你的照片，AI 生成你和她的圣诞合拍视频"); }
+  };
+}};
+ROUTES.pg = { view(epStr){
+  const d = DRAMAS[0], n = Math.min(d.eps.length, Math.max(1, +epStr || 1));
+  if(n > PG_FREE) setTimeout(() => pgGate(`第 ${n} 集起需要注册才能看`), 50);
+  const ep = Math.min(n, PG_FREE);
+  return {
+    flush:true, noTabs:true, tab:"home",
+    bar:`<button class="ibtn hit" data-free onclick="nav('#front')" aria-label="返回">${ico("i-back")}</button>
+      <div class="row-m"><div class="bar-t">${esc(d.title)} · 第 ${ep} 集</div><div class="bar-s">${esc(d.eps[ep - 1])}</div></div>${pgLogo}`,
+    html:`<div class="player ph pg-player" style="--pos:50% 50%" data-initial="${esc(d.initial)}">
+        <video src="${d.video}" poster="${d.poster}" controls autoplay muted playsinline preload="metadata" onerror="vidFail(this)"></video>
+        <button class="unmute" id="pgUnmute" data-free>${ico("i-mute")}点击开声音</button></div>
+      <div style="padding:16px 18px 0">
+        <div class="h3">第 ${ep} 集 · ${esc(d.eps[ep - 1])}</div>
+        <div class="row-s" style="margin-top:4px">${esc(d.tag)} · 前 ${PG_FREE} 集免费</div>
+        <div style="display:flex;gap:9px;margin-top:14px">
+          ${ep < PG_FREE ? `<a class="btn btn-pri btn-w" data-free href="#pg/${ep + 1}">${ico("i-play")}下一集</a>`
+            : `<button class="btn btn-pri btn-w" id="pgNext">${ico("i-lock")}注册看第 ${ep + 1} 集</button>`}
+        </div>
+        <div class="pg-sec" style="margin-top:18px"><b>选集</b></div>
+        <div class="pg-eps">${d.eps.map((t, i) => { const k = i + 1, free = k <= PG_FREE;
+          return `<a class="pg-ep ${free ? "" : "lk"} ${k === ep ? "on" : ""}" href="#pg/${k}" ${free ? "data-free" : ""}><b>${String(k).padStart(2, "0")}</b><span>${esc(t)}</span><em>${free ? "免费" : ico("i-lock") + "注册"}</em></a>`; }).join("")}</div>
+      </div>`,
+    after(root){
+      const v = root.querySelector("video"), u = $("#pgUnmute", root);
+      if(u) u.onclick = () => { v.muted = false; v.play().catch(() => {}); u.remove(); };
+    }
+  };
+}};
+
 function render(){
   if(leaveHook){ try { leaveHook(); } catch(e){} leaveHook = null; }
   if(sheetOpen) closeSheet();
   { const cv = document.getElementById("clipView"); if(cv && cv.classList.contains("on")){ const vv = cv.querySelector("video"); if(vv) vv.pause(); cv.classList.remove("on"); cv.innerHTML = ""; } }
   current = parse();
+  if(!S.registered && !PG_OK.includes(current.name)) current = { name:"front", args:[] };
+  $("#bd-logo").style.display = S.registered ? "" : "none"; $("#bd-pg").style.display = S.registered ? "none" : "";
+  $("#bd-note").innerHTML = S.registered ? "娱乐小程序 · 可点击演示<br>Entertainment Mini App Demo" : "AI 短剧 · 互动游戏<br>AI Drama &amp; Games";
   const r = ROUTES[current.name];
   const out = r.view(...current.args);
   $("#bar").className = out.ghost ? "ghost" : "";
@@ -3786,7 +4068,7 @@ ROUTES.home = { view(){
     ${LOBBY ? "" : (() => { const bd = bondOf(g.id); return `
     <section class="stg" id="hStage" data-od-id="home-stage">
       <img class="stg-v stg-bg" id="stgBg" src="${outfitImg(g)}" alt="" aria-hidden="true">
-      <video class="stg-v stg-mv" id="stgVid" ${outfitVid(g) ? `src="${outfitVid(g)}"` : ""} poster="${outfitImg(g)}" muted autoplay loop playsinline preload="auto" aria-label="${esc(g.name)}"></video>
+      <video class="stg-v stg-mv" id="stgVid" data-tier="${wornTier(g.id)}" ${outfitVid(g) ? `src="${outfitVid(g)}"` : ""} poster="${outfitImg(g)}" muted autoplay loop playsinline preload="auto" aria-label="${esc(g.name)}"></video>
       <div class="stg-shade"></div>
       <a class="stg-hud" href="#girl/${g.id}" data-od-id="stage-hud">
         <span class="stg-av">${phImg(g.v3, g.initial, "", "", "50% 10%")}</span>
@@ -3795,6 +4077,7 @@ ROUTES.home = { view(){
       </a>
       <div class="stg-say" id="stgSay">${esc(g.line)}</div>
       <nav class="stg-rail" aria-label="快捷入口">
+        <a href="#xmas" class="stg-xm"><img class="ic xmi" src="${xmImg(g)}" alt="" draggable="false"><b>圣诞</b></a>
         <button data-stg="check">${ico("i-cal")}<b>打卡</b>${S.checkedIn ? "" : '<i class="rd"></i>'}</button>
         <a href="#games">${ico("i-game")}<b>游戏</b></a>
         <a href="#drama">${ico("i-film")}<b>剧集</b></a>
@@ -3855,6 +4138,10 @@ ROUTES.home = { view(){
         <a href="#guide" class="h-chip-guide">${ico("i-sparkle")}玩法指南</a>
       </nav>
 
+      <a class="xm-entry" href="#xmas" data-od-id="home-xmas">
+        <span class="xm-ev">${phImg(xmImg(g), g.initial, g.name, "", "50% 14%")}<video class="lv" src="${xmVid(g)}" poster="${xmImg(g)}" muted autoplay loop playsinline preload="metadata" onerror="this.remove()"></video></span>
+        <span class="xm-et"><em>限时 · 圣诞</em><b>圣诞祝福视频</b><small>3 步生成 · 中英双语 · 让${esc(g.name)}帮你祝福朋友</small><u>马上制作${ico("i-next")}</u></span>
+      </a>
       <section class="h-card h-ck" data-od-id="home-checkin">
         <div class="h-ckh"><b>每日打卡</b><span>${S.checkedIn ? "今日已打卡" : "+" + RULES.checkin + " 积分"} · 连续 7 天送大礼</span></div>
         <div class="h-days">
@@ -3932,6 +4219,7 @@ ROUTES.home = { view(){
         if(k === "bikini"){
           if(!g.bkv){ return playClip(g, clipsOf(g)[0]); }
           bk = !bk; swapStage(bk ? g.bkv : outfitVid(g), bk ? bkImg(g) : outfitImg(g));
+          if(sv) sv.dataset.tier = bk ? "bikini" : wornTier(g.id);
           b.querySelector("b").textContent = bk ? "换回来" : "比基尼";
           setSay(bk ? "这套只穿给你看哦～" : g.line);
         }
@@ -3939,6 +4227,7 @@ ROUTES.home = { view(){
       const bg = $("#stgBg", root);
       function swapStage(src, img){
         if(!sv) return;
+        sv._dance = false; sv.loop = true;              // 正在跳舞时换衣服：直接换，不再换回去
         bg.src = img; sv.poster = img; sv.classList.remove("ok");
         if(src){ sv.src = src; sv.play().catch(() => {}); } else { sv.removeAttribute("src"); sv.load(); }
       }
@@ -4180,7 +4469,7 @@ ROUTES.girl = { view(id){
     <section class="hero" id="gHero" style="border-radius:0" data-react-pos="right:14px;bottom:170px" data-od-id="girl-hero-${g.id}">
       <div class="ph gvid" style="--pos:50% 24%;height:clamp(380px,60vh,500px)">
         <img src="${outfitImg(g)}" alt="${esc(g.name)} 形象" onerror="imgFail(this)">
-        <video id="gVid" ${outfitVid(g) ? `src="${outfitVid(g)}"` : ""} poster="${outfitImg(g)}" muted autoplay loop playsinline
+        <video id="gVid" data-tier="${wornTier(g.id)}" ${outfitVid(g) ? `src="${outfitVid(g)}"` : ""} poster="${outfitImg(g)}" muted autoplay loop playsinline
           preload="auto" aria-label="${esc(g.name)} 动态形象" onerror="this.remove()"></video></div>
       <div class="scrim"></div>
       <div class="hero-c" style="bottom:14px">
@@ -4190,7 +4479,7 @@ ROUTES.girl = { view(id){
     </section>
     <div class="stg-act gd-act" data-od-id="girl-actions">
       <button data-gd="gift">${ico("i-rose")}<b>送礼</b><small>${PRICE.gift} 积分</small></button>
-      <a href="#wardrobe">${ico("i-shirt")}<b>换装</b><small>衣柜</small></a>
+      <a href="#wardrobe/${g.id}">${ico("i-shirt")}<b>换装</b><small>衣柜</small></a>
       <a href="#games">${ico("i-game")}<b>陪她玩</b><small>亲密游戏</small></a>
       <button data-gd="bikini">${ico("i-bikini")}<b>比基尼</b><small>看她</small></button>
     </div>
@@ -4214,7 +4503,7 @@ ROUTES.girl = { view(id){
       <section class="sec">
         <div class="sec-h"><h2 class="h2">她的空间</h2></div>
         <div style="display:flex;flex-direction:column;gap:9px">
-          <a class="lrow" href="#wardrobe">${ico("i-shirt")}<div class="row-m">换装与场景<div class="row-s">${TIERS.length} 套造型 · 已解锁 ${TIERS.filter(t => ownTier(g.id, t.k)).length}</div></div><span class="cv">${ico("i-next")}</span></a>
+          <a class="lrow" href="#wardrobe/${g.id}">${ico("i-shirt")}<div class="row-m">换装与场景<div class="row-s">${TIERS.length} 套造型 · 已解锁 ${TIERS.filter(t => ownTier(g.id, t.k)).length}</div></div><span class="cv">${ico("i-next")}</span></a>
           <a class="lrow" href="#videos">${ico("i-play")}<div class="row-m">视频收藏<div class="row-s">${ownsVid ? "已解锁 " + g.name + " 的问候短片" : "未解锁"}</div></div><span class="cv">${S.owned.vid.length}/${GIRLS.length}${ico("i-next")}</span></a>
           <a class="lrow" href="#games">${ico("i-game")}<div class="row-m">陪她玩亲密游戏<div class="row-s">${LIVE.length} 个游戏 · 每局都计分</div></div><span class="cv">${ico("i-next")}</span></a>
         </div>
@@ -4299,8 +4588,8 @@ const ACTS = [
   { id:"cheer", name:"庆祝", en:"Celebrate", icon:"i-star",    say:"庆祝" }
 ];
 
-ROUTES.wardrobe = { view(){
-  const g = girl();
+ROUTES.wardrobe = { view(id){
+  const g = girl(id);
   const cur = wornTier(g.id);
   const OUT = TIERS.map(t => ({ k:t.k, t:t.t, price:t.price, img:t.img(g), own:ownTier(g.id, t.k) }));
   return {
@@ -4511,7 +4800,29 @@ function sendGift(g, gift, fromEl){
   flyIcon(from, to, gift.icon, () => burst(to, { n:9, kind:"heart", spread:36 }));
   reward(`送出${gift.name}`, -PRICE.gift, XPR.gift, g.id);
   toast(`${g.name}：${BOND[g.id].thanks[gift.id]}`, "i-heart");
-  setTimeout(render, 980);
+  giftDance(g);
+}
+
+/* 送礼后她开心跳一段舞：首页 / 详情页正在播她的那段视频临时换成「同一套衣服」的跳舞片，跳完换回原来的。
+   只换 src，不重画页面（送礼不跳画面）。正在跳时再送一件就不打断。 */
+const danceVid = (gid, tier) => `assets/video/dance/dance-${gid}-${tier}.mp4?v=1`;
+function giftDance(g){
+  const v = $("#stgVid") || $("#gVid");
+  if(!v || !v.isConnected || v._dance) return;
+  const back = v.getAttribute("src"), oldErr = v.onerror;
+  let t = 0;
+  const restore = () => {
+    if(!v._dance) return;
+    v._dance = false; clearTimeout(t); v.loop = true; v.onerror = oldErr;
+    if(back){ v.setAttribute("src", back); v.play().catch(() => {}); } else { v.removeAttribute("src"); v.load(); }
+  };
+  v._dance = true; v.loop = false;
+  v.onerror = null;                                   // 详情页的视频出错会自删，跳舞片加载失败时只换回去
+  v.addEventListener("ended", restore, { once:true });
+  v.addEventListener("error", restore, { once:true });
+  t = setTimeout(restore, 9000);                      // 保底：片子卡住也会换回来
+  v.setAttribute("src", danceVid(g.id, v.dataset.tier || wornTier(g.id)));
+  v.play().catch(() => {});
 }
 
 /* ---------- 私密相册：解锁 + 全屏看图 ---------- */
@@ -4858,10 +5169,13 @@ ROUTES.game = { view(id){
     return { tab:"home", bar:barBack("即将推出"), html:`<div class="empty"><p class="sm">这个游戏还在路上，敬请期待。</p>
       <a class="tbtn" href="#games" style="display:inline-block;margin-top:8px">回到亲密游戏</a></div>` };
   }
+  const trial = !S.registered;
   return {
-    tab:"home",
-    bar:barBack(gm.name, "", `<div style="margin-left:auto">${ptLink()}</div>`),
-    html:`<div id="gameHost">${gameIntro(gm)}</div>`,
+    tab:"home", noTabs:trial,
+    bar:trial ? `<button class="ibtn hit" data-free onclick="nav('#front')" aria-label="返回">${ico("i-back")}</button>
+      <div class="row-m"><div class="bar-t">${esc(gm.name)} · 免费试玩</div></div>${pgLogo}`
+      : barBack(gm.name, "", `<div style="margin-left:auto">${ptLink()}</div>`),
+    html:`<div id="gameHost" ${trial ? "data-free" : ""}>${gameIntro(gm)}</div>`,
     after(){ const b = $("#go"); if(b) b.onclick = () => startGame(gm); },
     leave(){ stopGame(); }
   };
@@ -4881,18 +5195,18 @@ function gameIntro(gm){
           <p class="sm" style="margin-top:4px;color:rgba(255,255,255,.85)">${esc(gm.hook)}</p>
         </div>
       </div>
-      <div style="padding:14px 16px 16px">
+      ${!S.registered ? `<p class="sm" style="padding:12px 16px 14px;color:var(--tx2)">免费试玩 1 局 · 注册后不限次数</p>` : `<div style="padding:14px 16px 16px">
         ${tierBar(gm.id)}
         <div style="margin-top:12px">${bondBar(g.id)}</div>
         <div class="row" style="border-top:1px solid var(--line-2)">
           <div class="row-m"><div class="row-t">这个游戏的最好成绩</div>
             <div class="row-s">已玩 ${rec.plays || 0} 局 · 累计段位分 ${rec.xp || 0}</div></div>
           <b class="big" style="font-size:19px;color:var(--gold-2)">${rec.best || 0}</b></div>
-      </div>
+      </div>`}
     </div>
     <button class="btn btn-pri btn-w claim" id="go" style="margin-top:14px" data-od-id="game-start">
-      ${ico("i-game")}开始游戏 · 本局计分</button>
-    <a class="btn btn-gh btn-w" href="#games" style="margin-top:9px">换个游戏</a>
+      ${ico("i-game")}${S.registered ? "开始游戏 · 本局计分" : "开始试玩"}</button>
+    <a class="btn btn-gh btn-w" href="${S.registered ? "#games" : "#front"}" style="margin-top:9px">${S.registered ? "换个游戏" : "回到首页"}</a>
   </section>`;
 }
 
@@ -4908,6 +5222,10 @@ function stopGame(){
 }
 let settled = false;          /* 一局只能结算一次：超时与手动结束可能同时触发 */
 function startGame(gm){
+  if(!S.registered){                 /* 未注册只能玩 1 局 */
+    if(S.trial) return pgGate("免费试玩已用完，注册后继续和她玩");
+    S.trial = gm.id; save();
+  }
   stopGame();
   settled = false;
   curGame = gm.id;
@@ -5727,6 +6045,16 @@ function gameFinish(gm, { score, scored, earned, detail }){
   settled = true;
   stopGame();
   const g = girl();
+  if(!S.registered){
+    $("#gameHost").innerHTML = `<section class="pg-trialend" data-od-id="trial-end">
+      <span class="ph">${phImg(outfitImg(g), g.initial, g.name, "", "50% 14%")}</span>
+      <b>你拿了 ${score} 分！</b><p>${esc(g.name)}：「才一局就要走了？注册一下，我们继续玩～」</p>
+      <button class="btn btn-pri btn-w" id="trialReg">${ico("i-sparkle")}免费注册 · 继续玩</button>
+      <a class="btn btn-gh btn-w" href="#front" style="margin-top:9px">回到首页看剧</a></section>`;
+    $("#trialReg").onclick = () => pgGate("注册后游戏不限次数");
+    setTimeout(() => pgGate("试玩结束！注册后继续和她玩"), 900);
+    return;
+  }
   /* 基础分 → 段位加成 → 双倍卡，三段分开展示 */
   const T0 = gTier(gm.id);
   const base = earned;
@@ -6406,6 +6734,7 @@ function playFog(gm, scored){
   const W = Math.max(60, box.clientWidth || 300), H = Math.max(80, box.clientHeight || 400);
   cv.width = W; cv.height = H;
   G = { pct:0, left:FOG_LEN, wiping:false, won:false };
+  gameClip(box, `fog-${g.id}-${ownTier(g.id, "bikini") ? "bikini" : "x"}`, "50% 22%", true);   // 点「开始」这一下先解锁播放
 
   const fog = () => {
     const gr = ctx.createLinearGradient(0, 0, W, H);
@@ -6474,14 +6803,58 @@ function playFog(gm, scored){
   $("#quit").onclick = () => done(false);
 
   function done(won){
+    if(G && G.fin) return;
+    if(G){ G.fin = true; clearInterval(G.tick); clearInterval(G.spawn); }
     const pct = G ? Math.round(G.pct * 100) : 0;
     const used = FOG_LEN - (G ? G.left : 0);
     const score = won ? Math.max(10, Math.min(30, Math.round(30 - used * .6))) : Math.round(pct * .25);
     const earned = scored ? Math.min(RULES.gameMax, score) : 0;
     toast(`${g.name}：被你看到了啦～（脸红）`, "i-heart");
-    setTimeout(() => gameFinish(gm, { score, scored, earned,
+    const fin = () => setTimeout(() => gameFinish(gm, { score, scored, earned,
       detail: won ? `${used} 秒擦开 ${pct}%` : `只擦开 ${pct}% · 时间到` }), rm() ? 0 : 700);
+    if(!won) return fin();
+    // 擦开了：雾全散，她比心 + 飞吻，播完再结算
+    ctx.clearRect(0, 0, W, H);
+    afterClip(gameClip(box, `fog-${g.id}-${ownTier(g.id, "bikini") ? "bikini" : "x"}`, "50% 22%"), fin);
   }
+}
+
+/* 游戏里她的动作短片（PixVerse v6 图生视频，4 秒无声，scratchpad gv.py 生成），在 assets/video/game/ */
+const gclip = n => `assets/video/game/${n}.mp4?v=82`;   // 重做过片子就改这个数，手机才不会用缓存里的旧片
+const warmClips = ns => ns.forEach(n => fetch(gclip(n)).catch(() => {}));
+/* 在 host 上盖一段一次性短片，播完停在最后一帧；这段不存在（加载失败）就自己移除，游戏照旧。
+   同一个 host 一直复用同一个 <video>：手机内置浏览器（Telegram 等）和 iPhone 低电量模式只认「手指点下去」那一刻的播放，
+   所以点「开始」时先 prime（静音播一下马上停、先藏起来），之后定时器 / 手指滑动里再播也不会被拦。
+   注意：别叫 playClip——那个名字是「她的私密视频」全屏播放器。 */
+const RPS_STOP = { "summer-lounge-paper":2.6 };   // 这段 2.7 秒后就收手了
+function gameClip(host, name, pos, prime){
+  if(!host) return null;   // 她的动作是内容不是装饰：手机开了「减弱动态效果」也照播
+  let v = host.querySelector("video.clip");
+  if(!v){
+    v = document.createElement("video");
+    v.className = "clip"; v.muted = true; v.playsInline = true; v.preload = "auto";
+    ["muted", "playsinline"].forEach(a => v.setAttribute(a, ""));
+    v.setAttribute("aria-hidden", "true");
+    v.addEventListener("error", () => v.remove());
+    const img = host.querySelector(":scope > img");
+    img ? img.after(v) : host.appendChild(v);
+  }
+  if(pos) v.style.objectPosition = pos;
+  const src = gclip(name);
+  if(v.getAttribute("src") !== src) v.setAttribute("src", src); else v.currentTime = 0;
+  v.style.visibility = prime ? "hidden" : "";
+  const tok = v._tok = (v._tok || 0) + 1;             // prime 还没停下时如果真的要播，别被那次 pause 掉
+  const pr = v.play();
+  if(pr) pr.then(() => { if(prime && v._tok === tok) v.pause(); }).catch(() => {});
+  return v;
+}
+/* 等短片播完（或出错 / 超时）再继续 */
+function afterClip(v, cb, max = 4400){
+  if(!v) return cb();
+  let fired = false;
+  const go = () => { if(fired) return; fired = true; clearTimeout(t); cb(); };
+  const t = setTimeout(go, max);
+  v.addEventListener("ended", go); v.addEventListener("error", go);
 }
 
 /* ============================================================
@@ -6553,6 +6926,8 @@ function playRps(gm, scored){
   }
   function paint(){
     if(!G) return;
+    // 输了 / 平手（没换装）时，留着她停在出拳那一帧的短片，直到下一拳；不然重画会把她的手势瞬间换回静态照
+    const keep = $("#rph video.clip"), keepIt = keep && keep._tier === tierAt(G.step);
     $("#gameHost").innerHTML = `
     <section data-od-id="game-run">
       <div class="qprog">${Array.from({length:RPS_ROUNDS}, (_, i) =>
@@ -6575,8 +6950,10 @@ function playRps(gm, scored){
       ${modeBar(scored)}
       <p class="sm" style="margin-top:10px;text-align:center">连赢两局就能一路换到比基尼，最后有惊喜。</p>
     </section>`;
+    if(keepIt) $("#rph").appendChild(keep);
     $("#quit").onclick = done;
     $$("[data-rps]").forEach(b => b.onclick = () => throwHand(b.dataset.rps));
+    warmClips(RPS.map(r => `rps-${g.id}-${tierAt(G.step)}-${r.k}`));
   }
   const lockBtns = on => $$("[data-rps]").forEach(b => on ? b.setAttribute("disabled","") : b.removeAttribute("disabled"));
 
@@ -6589,19 +6966,29 @@ function playRps(gm, scored){
     const want = r < 0.5 ? RPS_BEATS[mk] : r < 0.7 ? mk : Object.keys(RPS_BEATS).find(k => RPS_BEATS[k] === mk);
     const hers = RPS.find(x => x.k === want) || RPS[(Math.random() * 3) | 0];
     const hand = $("#herHand"), beat = $("#rbeat");
-    const gap = rm() ? 0 : 420;
+    // 有她真人出拳的短片：跟着片子数「石头…剪刀…布！」，片子约 2.4 秒出手；没有短片就按原来的快节奏
+    const clip = gameClip($("#rph"), `rps-${g.id}-${tierAt(G.step)}-${hers.k}`, "50% 14%");
+    const gap = clip ? 950 : rm() ? 0 : 420, lead = clip ? 500 : 0;
+    // 片子 2.75 秒左右手势最清楚（之后有的会把手收回去），停在这一帧。手机上 timeupdate 约 0.25 秒才来一次，
+    // 所以到点后退回停点，不然会停在已经收手的帧；同一个 video 会复用，监听只挂一次，停点存在元素上
+    if(clip){
+      clip._tier = tierAt(G.step);
+      clip._stop = RPS_STOP[`${g.id}-${tierAt(G.step)}-${hers.k}`] || 2.75;
+      if(!clip._stopOn){ clip._stopOn = true;
+        clip.addEventListener("timeupdate", () => { if(!clip.paused && clip.currentTime >= clip._stop){ clip.pause(); clip.currentTime = clip._stop; } }); }
+    }
     RPS_BEAT.forEach((t, i) => setTimeout(() => {
       if(!G || !$("#rbeat")) return;
       beat.textContent = t;
       pulseOnce(beat, "pop", 360);
       if(i < 2) pulseOnce(hand, "shakeh", 380);
-    }, gap * i));
+    }, lead + gap * i));
     setTimeout(() => {
       if(!G) return;
       pulseOnce(hand, "flip", 480);
       setTimeout(() => { if(G && $("#herHand")) hand.innerHTML = hers.svg; }, rm() ? 0 : 210);
       setTimeout(() => { if(G) settle(mine, hers); }, rm() ? 10 : 460);
-    }, gap * 2 + (rm() ? 10 : 320));
+    }, lead + gap * 2 + (clip ? 400 : rm() ? 10 : 320));
   }
 
   function settle(mine, hers){
@@ -6729,24 +7116,28 @@ const POSES = [
   { k:"hair",  t:"撩头发" }, { k:"wink", t:"抛媚眼" },
   { k:"kiss",  t:"飞吻"   }, { k:"smile", t:"回眸笑" }
 ];
-const SHOT_N = 5;
+const SHOT_N = 5, POSE_MS = 2400;   /* 每个姿势放一段她摆 pose 的短片 */
 function playPhoto(gm, scored){
   const g = girl();
   const frames = [g.v3, g.lounge, g.x, g.bikini].filter(Boolean);
   G = { shot:0, hit:0, cur:0, target:0, lock:false };
   pick();
   render2();
+  const poseClip = () => gameClip($("#shootbox .ph"), `pose-${g.id}-${POSES[G.cur].k}`);
+  warmClips(POSES.map(p => `pose-${g.id}-${p.k}`));
+  poseClip();
   G.spawn = setInterval(() => {
     if(!G || G.lock) return;
     G.cur = (G.cur + 1) % POSES.length;
     const box = $("#shootbox"), img = box && box.querySelector("img"), lab = $("#poselab");
     if(img) img.setAttribute("src", frames[G.cur % frames.length]);
+    poseClip();
     if(box){ box.classList.remove("z1", "z2"); box.classList.add(G.cur % 2 ? "z1" : "z2"); }
     if(lab){
       lab.textContent = POSES[G.cur].t;
       lab.classList.toggle("hit", G.cur === G.target);
     }
-  }, 900);
+  }, POSE_MS);
   function pick(){ G.target = (Math.random() * POSES.length) | 0; }
   function render2(){
     if(!G) return;
@@ -6852,18 +7243,25 @@ function playSun(gm, scored){
         burst(sp.getBoundingClientRect(), { n:7, spread:30 });
         toast(`${g.name}：${SUN_SAY[(G.done - 1) % SUN_SAY.length]}`, "i-heart");
         react(box, G.done >= 5 ? "win" : "hit", g.id);
-        if(G.done >= 6) done();
+        // 每涂好一处她动一下；最后一处她回头飞吻，播完再结算
+        if(G.done >= 6){ G.end = true; afterClip(gameClip(box, `sun-${g.id}-done`), done); }
+        else if(!G.react || G.react.paused || G.react.ended) G.react = gameClip(box, `sun-${g.id}-react`);
       }
     });
   };
-  const down = e => { if(G){ G.drag = true; touch(e); } };
+  // 手指一碰到她（这一下是真人点击，手机一定让播）就开始反应；正在播就不打断
+  const down = e => { if(!G) return; G.drag = true;
+    if(!G.end && (!G.react || G.react.paused || G.react.ended)) G.react = gameClip(box, `sun-${g.id}-react`);
+    touch(e); };
   const up = () => { if(G) G.drag = false; };
   box.addEventListener("pointerdown", down);
   box.addEventListener("pointermove", touch);
   window.addEventListener("pointerup", up);
   G.off = () => { window.removeEventListener("pointerup", up); };
+  warmClips([`sun-${g.id}-react`, `sun-${g.id}-done`]);
+  gameClip(box, `sun-${g.id}-react`, "", true);          // 点「开始」这一下先解锁播放
   G.tick = setInterval(() => {
-    if(!G) return;
+    if(!G || G.end) return;
     G.left--;
     $("#tm").textContent = Math.max(0, G.left);
     $("#tb").style.transform = `scaleX(${Math.max(0, G.left / SUN_LEN)})`;
@@ -7705,6 +8103,351 @@ ROUTES.guide = { view(){
   };
 } };
 
+
+/* ============================================================
+   圣诞祝福视频：3 步（选她 → 写祝福 → 生成分享），中 / 英 / 双语
+   生成 = 用 canvas 把她的圣诞视频 + 飘雪 + 逐句出现的祝福合成，可直接保存成视频文件
+   ============================================================ */
+const XMAS_MSG = {
+  zh:["圣诞快乐！愿你今年所有的愿望都实现～", "今晚的雪是为你下的，圣诞快乐，记得想我哦！", "新的一年，好运和我都会陪着你。圣诞快乐！"],
+  en:["Merry Christmas! May all your wishes come true this year~", "This snow is falling just for you. Merry Christmas, think of me tonight!", "Wishing you a cozy Christmas full of love and luck!"]
+};
+const xmVid = g => `assets/video/xmas-${g.id}.mp4`, xmImg = g => `assets/img/xmas-${g.id}.webp`;
+let XS = null;
+// 用演示照片预先生成好的 AI 合拍（无字卡）：他说选的祝福，她挽着他补一句 Merry Christmas
+// shortcut: 自己写的祝福没有对应视频，用第 1 句的视频（字卡照样显示自己写的）；接真人生成时再按原文生成
+const xmTpl = (g, cfg) => `assets/video/xmas-ai-${g.id}-${cfg.lang === "en" ? "en" : "zh"}-${cfg.custom ? 0 : cfg.msg || 0}.mp4`;
+function xmCard(v, cfg){                                   // 在视频上盖一层祝福字卡（包一层，字卡贴着视频）
+  const w = document.createElement("div"); w.className = "xm-vw"; v.before(w); w.appendChild(v);
+  xmOverlay(cfg).then(src => { const im = new Image(); im.className = "xm-ov"; im.alt = ""; im.src = src; w.insertBefore(im, v.nextSibling); });
+  const u = document.createElement("button"); u.className = "unmute"; u.innerHTML = `${ico("i-mute")}点击听祝福`;
+  u.onclick = () => { v.muted = false; v.play().catch(() => {}); u.remove(); };
+  (w.closest(".xm-stage") || w).after(u);                  // 放在视频下面，不挡字卡（圣诞页的视频框会裁掉框外的东西）
+}
+const XM_DEMO = "assets/img/xmas-demo-me.jpg";              // 演示用的「你的照片」，点一下就拿它去生成
+const b64e = o => btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+const b64d = t => { try { return JSON.parse(decodeURIComponent(escape(atob(t.replace(/-/g, "+").replace(/_/g, "/"))))); } catch(e){ return null; } };
+function xmLines(cfg){
+  const zh = cfg.custom || XMAS_MSG.zh[cfg.msg], en = XMAS_MSG.en[cfg.msg];
+  return cfg.custom ? [cfg.custom] : cfg.lang === "zh" ? [zh] : cfg.lang === "en" ? [en] : [zh, en];   // 自己写的只有一句，不配默认英文
+}
+/* 在 canvas 上播放祝福；record=true 时录成视频文件 */
+function xmPlayer(cv, cfg){
+  const g = girl(cfg.g), ctx = cv.getContext("2d"), W = cv.width, H = cv.height;
+  const v = document.createElement("video");
+  v.src = xmVid(g); v.muted = true; v.loop = true; v.playsInline = true; v.setAttribute("playsinline", ""); v.crossOrigin = "anonymous";
+  const poster = new Image(); poster.src = xmImg(g);
+  const logo = new Image(); logo.src = "assets/logo/sloyalty-row.png";
+  const me = new Image(); if(cfg.me) me.src = cfg.me;     // 用户照片只在本机合成，不进分享链接
+  const flakes = Array.from({ length:70 }, () => ({ x:Math.random() * W, y:Math.random() * H, r:1.5 + Math.random() * 3.5, s:.6 + Math.random() * 1.6, d:Math.random() * 6 }));
+  const lines = xmLines(cfg), en = cfg.lang === "en";
+  let t0 = performance.now(), raf = 0, alive = true;
+  const fade = (t, a, b) => Math.max(0, Math.min(1, (t - a) / (b - a)));
+  function wrap(text, maxW, font){
+    ctx.font = font; const out = []; let cur = "";
+    const parts = /[一-鿿]/.test(text) ? [...text] : text.split(/(\s+)/);
+    for(const p of parts){ const t = cur + p; if(ctx.measureText(t).width > maxW && cur.trim()){ out.push(cur.trim()); cur = p.trimStart(); } else cur = t; }
+    if(cur.trim()) out.push(cur.trim()); return out;
+  }
+  function cover(img, iw, ih){
+    const k = Math.max(W / iw, H / ih), w = iw * k, h = ih * k;
+    ctx.drawImage(img, 0, (H - h) * .25, w, h);           // 贴左边画 → 她站到画面右侧，给拍立得让位
+  }
+  function polaroid(t){
+    const a = fade(t, .4, 1.1); if(!a) return;
+    const pw = W * .44, ph = pw * 1.2, x = W * .05, y = H * .25, pad = pw * .06, side = pw - pad * 2;
+    ctx.save(); ctx.globalAlpha = a; ctx.translate(x + pw / 2, y + ph / 2); ctx.rotate(-.07); ctx.scale(.9 + .1 * a, .9 + .1 * a);
+    ctx.translate(-pw / 2, -ph / 2);
+    ctx.shadowColor = "rgba(0,0,0,.45)"; ctx.shadowBlur = 24; ctx.fillStyle = "#FDFBF9"; ctx.fillRect(0, 0, pw, ph); ctx.shadowBlur = 0;
+    if(me.complete && me.naturalWidth){
+      const k = Math.max(side / me.naturalWidth, side / me.naturalHeight), w = me.naturalWidth * k, h = me.naturalHeight * k;
+      ctx.save(); ctx.beginPath(); ctx.rect(pad, pad, side, side); ctx.clip();
+      ctx.drawImage(me, pad + (side - w) / 2, pad + (side - h) * .3, w, h); ctx.restore();
+    } else {
+      const gr = ctx.createLinearGradient(0, pad, 0, pad + side); gr.addColorStop(0, "#7A1020"); gr.addColorStop(1, "#2A0710");
+      ctx.fillStyle = gr; ctx.fillRect(pad, pad, side, side);
+      ctx.fillStyle = "rgba(255,255,255,.9)"; ctx.textAlign = "center"; ctx.font = `800 ${side * .42}px "PingFang SC", sans-serif`;
+      ctx.fillText((cfg.from || "你").slice(0, 1).toUpperCase(), pad + side / 2, pad + side * .64);
+    }
+    // 圣诞帽
+    const hx = pad + side * .78, hy = pad + side * .04;
+    ctx.fillStyle = "#D7192F"; ctx.beginPath(); ctx.moveTo(hx - side * .2, hy + side * .06); ctx.quadraticCurveTo(hx + side * .05, hy - side * .32, hx + side * .26, hy - side * .12);
+    ctx.lineTo(hx + side * .2, hy + side * .06); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = "#FFFFFF"; ctx.fillRect(hx - side * .23, hy + side * .02, side * .46, side * .08);
+    ctx.beginPath(); ctx.arc(hx + side * .27, hy - side * .12, side * .055, 0, 7); ctx.fill();
+    // 名字
+    ctx.fillStyle = "#3A1418"; ctx.textAlign = "center"; ctx.font = `700 ${pw * .085}px "PingFang SC", sans-serif`;
+    ctx.fillText(`${cfg.from || (en ? "Me" : "我")} ♥ ${en ? (g.en || g.name) : g.name}`, pw / 2, pad + side + (ph - pad - side) * .62);
+    ctx.restore();
+  }
+  function draw(){
+    if(!alive) return;
+    const t = ((performance.now() - t0) / 1000) % 7;
+    if(v.readyState >= 2) cover(v, v.videoWidth, v.videoHeight);
+    else if(poster.complete && poster.naturalWidth) cover(poster, poster.naturalWidth, poster.naturalHeight);
+    else { ctx.fillStyle = "#200808"; ctx.fillRect(0, 0, W, H); }
+    let gr = ctx.createLinearGradient(0, 0, 0, H * .32); gr.addColorStop(0, "rgba(40,0,0,.75)"); gr.addColorStop(1, "rgba(40,0,0,0)");
+    ctx.fillStyle = gr; ctx.fillRect(0, 0, W, H * .32);
+    gr = ctx.createLinearGradient(0, H * .5, 0, H); gr.addColorStop(0, "rgba(9,5,7,0)"); gr.addColorStop(1, "rgba(9,5,7,.92)");
+    ctx.fillStyle = gr; ctx.fillRect(0, H * .5, W, H * .5);
+    // 飘雪
+    ctx.fillStyle = "rgba(255,255,255,.85)";
+    for(const f of flakes){ f.y += f.s; f.x += Math.sin((f.y + f.d * 50) / 40) * .6; if(f.y > H){ f.y = -5; f.x = Math.random() * W; }
+      ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 7); ctx.fill(); }
+    polaroid(t);
+    // 标题
+    ctx.textAlign = "center"; ctx.shadowColor = "rgba(0,0,0,.6)"; ctx.shadowBlur = 12;
+    ctx.globalAlpha = fade(t, .2, .9);
+    ctx.fillStyle = "#E5D7C0"; ctx.font = `italic 800 ${W * .095}px Georgia, "Times New Roman", serif`;
+    ctx.fillText("Merry Christmas", W / 2, H * .105);
+    if(!en){ ctx.fillStyle = "#FFFFFF"; ctx.font = `900 ${W * .06}px "PingFang SC", "Noto Sans SC", sans-serif`; ctx.fillText("圣 诞 快 乐", W / 2, H * .165); }
+    // 致谁
+    ctx.globalAlpha = fade(t, .9, 1.4); ctx.textAlign = "left";
+    ctx.fillStyle = "#D4AC66"; ctx.font = `800 ${W * .05}px "PingFang SC", sans-serif`;
+    ctx.fillText(en ? `To ${cfg.to || "you"},` : `致 ${cfg.to || "你"}：`, W * .08, H * .70);
+    // 祝福（逐字出现）
+    let y = H * .70 + W * .085, start = 1.4;
+    for(const ln of lines){
+      const isZh = /[一-鿿]/.test(ln), size = W * (isZh ? .052 : .044);
+      const font = `${isZh ? 700 : 600} ${size}px "PingFang SC", "Helvetica Neue", sans-serif`;
+      const shown = Math.floor(Math.max(0, t - start) * (isZh ? 14 : 26));
+      let left = shown;
+      ctx.globalAlpha = 1; ctx.fillStyle = isZh ? "#FFFFFF" : "rgba(245,239,230,.9)";
+      for(const row of wrap(ln, W * .84, font)){
+        ctx.font = font; ctx.fillText(row.slice(0, Math.max(0, left)), W * .08, y); left -= row.length; y += size * 1.45;
+      }
+      start += ln.length / (isZh ? 14 : 26) + .3; y += size * .3;
+    }
+    // 署名 + logo
+    ctx.globalAlpha = fade(t, start + .2, start + .8); ctx.textAlign = "right";
+    ctx.fillStyle = "#E5D7C0"; ctx.font = `700 ${W * .042}px "PingFang SC", sans-serif`;
+    ctx.fillText(`— ${cfg.from || (en ? "Me" : "我")} & ${g.en || g.name}`, W * .92, Math.min(y + W * .04, H * .93));
+    ctx.globalAlpha = .9; ctx.shadowBlur = 0;
+    if(logo.complete && logo.naturalWidth){ const lw = W * .26, lh = lw * logo.naturalHeight / logo.naturalWidth; ctx.drawImage(logo, W * .08, H * .955 - lh, lw, lh); }
+    ctx.globalAlpha = 1;
+    raf = requestAnimationFrame(draw);
+  }
+  v.play().catch(() => {}); draw();
+  return {
+    stop(){ alive = false; cancelAnimationFrame(raf); v.pause(); v.removeAttribute("src"); v.load(); },
+    restart(){ t0 = performance.now(); try { v.currentTime = 0; } catch(e){} },
+    async record(sec = 7){
+      if(!cv.captureStream || !window.MediaRecorder) throw new Error("不支持");
+      const types = ["video/mp4;codecs=avc1", "video/mp4", "video/webm;codecs=vp9", "video/webm"];
+      const mime = types.find(m => MediaRecorder.isTypeSupported(m)) || "";
+      const rec = new MediaRecorder(cv.captureStream(30), mime ? { mimeType:mime, videoBitsPerSecond:5e6 } : undefined);
+      const chunks = []; rec.ondataavailable = e => e.data.size && chunks.push(e.data);
+      this.restart(); rec.start();
+      await new Promise(r => setTimeout(r, sec * 1000)); rec.stop();
+      await new Promise(r => rec.onstop = r);
+      return new Blob(chunks, { type:(mime || "video/webm").split(";")[0] });
+    }
+  };
+}
+let xmP = null;
+async function xmApi(){                     /* AI 后台在线就返回地址，不在线返回 null → 用快速版 */
+  try {
+    const j = await (await fetch(`ai.json?t=${Date.now()}`, { cache:"no-store" })).json();
+    const c = new AbortController(); setTimeout(() => c.abort(), 4000);
+    const h = await fetch(`${j.api}/api/health`, { signal:c.signal });
+    return h.ok && (await h.json()).left > 0 ? j.api : null;
+  } catch(e){ return null; }
+}
+/* AI 视频上要盖的祝福字卡：透明底，上面标题、下面祝福 + 署名 + logo */
+function xmOverlay(cfg){
+  const g = girl(cfg.g), W = 720, H = 1280, c = document.createElement("canvas"); c.width = W; c.height = H;
+  const ctx = c.getContext("2d"), en = cfg.lang === "en", lines = xmLines(cfg);
+  let gr = ctx.createLinearGradient(0, 0, 0, H * .24); gr.addColorStop(0, "rgba(40,0,0,.72)"); gr.addColorStop(1, "rgba(40,0,0,0)");
+  ctx.fillStyle = gr; ctx.fillRect(0, 0, W, H * .24);
+  gr = ctx.createLinearGradient(0, H * .6, 0, H); gr.addColorStop(0, "rgba(9,5,7,0)"); gr.addColorStop(1, "rgba(9,5,7,.9)");
+  ctx.fillStyle = gr; ctx.fillRect(0, H * .6, W, H * .4);
+  ctx.textAlign = "center"; ctx.shadowColor = "rgba(0,0,0,.6)"; ctx.shadowBlur = 12;
+  ctx.fillStyle = "#E5D7C0"; ctx.font = `italic 800 ${W * .095}px Georgia, "Times New Roman", serif`; ctx.fillText("Merry Christmas", W / 2, H * .085);
+  if(!en){ ctx.fillStyle = "#FFFFFF"; ctx.font = `900 ${W * .055}px "PingFang SC", "Noto Sans SC", sans-serif`; ctx.fillText("圣 诞 快 乐", W / 2, H * .14); }
+  ctx.textAlign = "left"; ctx.fillStyle = "#D4AC66"; ctx.font = `800 ${W * .048}px "PingFang SC", sans-serif`;
+  let y = H * .755; ctx.fillText(en ? `To ${cfg.to || "you"},` : `致 ${cfg.to || "你"}：`, W * .08, y); y += W * .075;
+  for(const ln of lines){
+    const zh = /[一-鿿]/.test(ln), size = W * (zh ? .046 : .04);
+    ctx.font = `${zh ? 700 : 600} ${size}px "PingFang SC", "Helvetica Neue", sans-serif`; ctx.fillStyle = zh ? "#FFFFFF" : "rgba(245,239,230,.92)";
+    let cur = ""; const rows = [];
+    for(const ch of (zh ? [...ln] : ln.split(/(\s+)/))){ if(ctx.measureText(cur + ch).width > W * .84 && cur.trim()){ rows.push(cur.trim()); cur = ch.trimStart(); } else cur += ch; }
+    if(cur.trim()) rows.push(cur.trim());
+    for(const r of rows){ ctx.fillText(r, W * .08, y); y += size * 1.42; }
+    y += size * .25;
+  }
+  ctx.textAlign = "right"; ctx.fillStyle = "#E5D7C0"; ctx.font = `700 ${W * .04}px "PingFang SC", sans-serif`;
+  ctx.fillText(`— ${cfg.from || (en ? "Me" : "我")} & ${en ? (g.en || g.name) : g.name}`, W * .92, Math.min(y + W * .02, H * .93));
+  return new Promise(res => {
+    const logo = new Image();
+    logo.onload = () => { ctx.shadowBlur = 0; ctx.globalAlpha = .9; const lw = W * .24, lh = lw * logo.naturalHeight / logo.naturalWidth;
+      ctx.drawImage(logo, W * .08, H * .965 - lh, lw, lh); res(c.toDataURL("image/png")); };
+    logo.onerror = () => res(c.toDataURL("image/png"));
+    logo.src = "assets/logo/sloyalty-row.png";
+  });
+}
+ROUTES.xmas = { view(){
+  XS = XS || { step:1, g:S.girl, to:"", from:S.nick || "", lang:"both", msg:0, custom:"" };
+  const steps = ["选她", "写祝福", "生成分享"];
+  const head = `<div class="xm-steps">${steps.map((t, i) => `<span class="${i + 1 === XS.step ? "on" : i + 1 < XS.step ? "ok" : ""}"><i>${i + 1}</i>${t}</span>`).join("<u></u>")}</div>`;
+  let body = "";
+  if(XS.step === 1) body = `
+    <p class="xm-tip">选一位女友，再放上你的照片，她会陪你一起出镜，给朋友送圣诞祝福</p>
+    <div class="xm-girls">${GIRLS.map(x => `<button class="xm-g ${x.id === XS.g ? "on" : ""}" data-xg="${x.id}">
+      ${phImg(xmImg(x), x.initial, x.name, "", "50% 18%")}<b>${esc(x.name)}</b>${x.id === XS.g ? `<i>${ico("i-heart")}</i>` : ""}</button>`).join("")}</div>
+    <button class="xm-me" id="xmDemo" data-od-id="xmas-me"><span class="xm-up"><img src="${XM_DEMO}" alt="演示照片"></span>
+      <span class="row-m"><b>用这张照片 · 一键制作</b><small>演示版直接用这张照片，马上看到你们俩一起出镜的圣诞视频</small></span>
+      <span class="tbtn">制作</span></button>
+    <button class="btn btn-pri btn-w" id="xmNext">下一步 · 写祝福</button>`;
+  if(XS.step === 2){
+    const pick = XS.lang === "en" ? XMAS_MSG.en : XMAS_MSG.zh;
+    body = `
+    <label class="xm-f"><span>送给谁</span><input id="xmTo" maxlength="16" placeholder="朋友的名字" value="${esc(XS.to)}"></label>
+    <label class="xm-f"><span>你的名字</span><input id="xmFrom" maxlength="16" placeholder="署名" value="${esc(XS.from)}"></label>
+    <div class="xm-f"><span>语言</span><div class="xm-seg">${[["zh","中文"],["en","English"],["both","中英双语"]].map(([k, t]) => `<button data-xl="${k}" class="${XS.lang === k ? "on" : ""}">${t}</button>`).join("")}</div></div>
+    <div class="xm-f"><span>选一句祝福</span>${pick.map((m, i) => `<button class="xm-m ${XS.msg === i && !XS.custom ? "on" : ""}" data-xm="${i}">${esc(m)}${XS.lang === "both" ? `<small>${esc(XMAS_MSG.en[i])}</small>` : ""}</button>`).join("")}
+      <textarea id="xmCustom" maxlength="60" placeholder="或者自己写一句（最多 60 字）">${esc(XS.custom)}</textarea></div>
+    <div class="xm-btns"><button class="btn btn-gh" id="xmBack">上一步</button><button class="btn btn-pri" id="xmGo">${ico("i-sparkle")}生成祝福视频</button></div>`;
+  }
+  if(XS.step === 3) body = `
+    <div class="xm-stage"><canvas id="xmC" width="720" height="1280"></canvas>
+      <div class="xm-gen ${XS.me ? "done" : ""}" id="xmGen"><b id="xmGenT">正在为你生成圣诞祝福…</b><small id="xmGenS"></small><i><u id="xmBar"></u></i></div></div>
+    <div class="shrow sho-row xm-share">
+      <button class="shbtn" data-xs="wa"><i class="so-wa">${ico("i-chat")}</i>WhatsApp</button>
+      <button class="shbtn" data-xs="tg"><i class="so-tg">${ico("i-send")}</i>Telegram</button>
+      <button class="shbtn" data-xs="fb"><i class="so-fb">f</i>Facebook</button>
+      <button class="shbtn" data-xs="cp"><i class="so-cp">${ico("i-copy")}</i>复制链接</button>
+    </div>
+    <button class="btn btn-gold btn-w" id="xmSave">${ico("i-up")}保存视频到手机</button>
+    <div class="xm-btns" style="margin-top:9px"><button class="btn btn-gh" id="xmEdit">改一下祝福</button><button class="btn btn-gh" id="xmNew">换一位女友</button></div>
+    <p class="sm" style="margin-top:10px;text-align:center;color:var(--tx2)">朋友打开链接就能看到这段祝福 · 每天分享首次 +${RULES.invite} 积分</p>`;
+  return {
+    tab:"home",
+    bar:barBack("圣诞祝福视频", "", `<div style="margin-left:auto">${ptLink()}</div>`),
+    html:`<section class="xm" data-od-id="xmas">${head}${body}</section>`,
+    after(root){
+      const go = st => { if(st < 3) XS.ai = null; XS.step = st; render(); };
+      $$("[data-xg]", root).forEach(b => b.onclick = () => { XS.g = b.dataset.xg; render(); });
+      const nx = $("#xmNext", root); if(nx) nx.onclick = () => go(2);
+      const demoMe = async () => {                  // 演示：不用选照片，一律拿演示照片去 AI 生成
+        if(XS.me) return true;
+        try {
+          const blob = await (await fetch(XM_DEMO)).blob();
+          XS.me = await new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = no; r.readAsDataURL(blob); });
+          return true;
+        } catch(e){ toast("照片没载入，再点一次", "i-user"); return false; }
+      };
+      const dm = $("#xmDemo", root); if(dm) dm.onclick = async () => { if(await demoMe()){ XS.to = XS.to || "朋友"; go(3); } };
+      const keep = () => { const t = $("#xmTo", root), f = $("#xmFrom", root), c = $("#xmCustom", root);
+        if(t) XS.to = t.value.trim(); if(f) XS.from = f.value.trim(); if(c) XS.custom = c.value.trim(); };
+      $$("[data-xl]", root).forEach(b => b.onclick = () => { keep(); XS.lang = b.dataset.xl; render(); });
+      $$("[data-xm]", root).forEach(b => b.onclick = () => { keep(); XS.msg = +b.dataset.xm; XS.custom = ""; render(); });
+      const bk = $("#xmBack", root); if(bk) bk.onclick = () => { keep(); go(1); };
+      const gn = $("#xmGo", root); if(gn) gn.onclick = async () => {
+        keep(); if(!XS.to){ toast("先填上朋友的名字", "i-heart"); $("#xmTo", root).focus(); return; }
+        if(!await demoMe()) return;
+        go(3);
+      };
+      if(XS.step === 3){
+        const cv = $("#xmC", root), bar = $("#xmBar", root), gen = $("#xmGen", root);
+        const quick = () => { let pct = 0; const tk = setInterval(() => { pct += 7; bar.style.width = Math.min(100, pct) + "%";
+          if(pct >= 100){ clearInterval(tk); gen.classList.add("done"); xmP = xmPlayer(cv, XS); toast("圣诞祝福生成好了！", "i-sparkle"); } }, 90); };
+        const showAi = () => {                     // 换成 AI 视频（带声音）
+          const v = document.createElement("video"); Object.assign(v, { src:XS.ai.blobUrl, loop:true, muted:true, autoplay:true, playsInline:true, controls:!XS.ai.tpl });
+          v.className = "xm-aiv"; v.setAttribute("playsinline", ""); cv.replaceWith(v); gen.classList.add("done"); v.play().catch(() => {});
+          if(XS.ai.tpl) return xmCard(v, XS);
+          const u = document.createElement("button"); u.className = "unmute"; u.innerHTML = `${ico("i-mute")}点击听祝福`;
+          u.onclick = () => { v.muted = false; v.play().catch(() => {}); u.remove(); }; v.after(u);
+        };
+        const aiGen = async () => {
+          const api = await xmApi(); if(!api) return false;
+          const T = $("#xmGenT", root), S2 = $("#xmGenS", root), t0 = Date.now(), cfg = { ...XS };
+          T.textContent = "AI 正在生成你们俩的圣诞视频…";
+          const line = XS.custom || (XS.lang === "en" ? XMAS_MSG.en : XMAS_MSG.zh)[XS.msg];
+          const r = await (await fetch(`${api}/api/xmas`, { method:"POST", headers:{ "Content-Type":"application/json" },
+            body:JSON.stringify({ me:XS.me, girl:XS.g, lang:XS.lang, to:XS.to, line, overlay:await xmOverlay(cfg) }) })).json();
+          if(!r.id) throw new Error(r.error || "提交失败");
+          const tips = ["把你和她放进同一个画面", "布置圣诞树和雪景", "你说祝福、她补一句 Merry Christmas", "盖上祝福字卡"];
+          while(true){
+            await new Promise(res => setTimeout(res, 4000));
+            const sec = Math.round((Date.now() - t0) / 1000);
+            bar.style.width = Math.min(95, sec / 1.6) + "%"; S2.textContent = `${tips[Math.min(tips.length - 1, Math.floor(sec / 40))]} · 已用 ${sec} 秒，一般 1–3 分钟`;
+            const j = await (await fetch(`${api}/api/xmas/${r.id}`)).json();
+            if(j.status === "failed") throw new Error(j.error || "生成失败");
+            if(j.status === "done"){
+              const blob = await (await fetch(api + j.url)).blob();
+              XS.ai = { blob, blobUrl:URL.createObjectURL(blob), url:api + j.url };
+              if(root.isConnected && XS.step === 3){ bar.style.width = "100%"; showAi(); toast("AI 圣诞视频生成好了！", "i-sparkle"); }
+              return true;
+            }
+          }
+        };
+        const tpl = () => {                        // 演示：视频是现成的，直接播，不演生成过程
+          const src = xmTpl(girl(XS.g), XS); XS.ai = { tpl:true, blobUrl:src, url:new URL(src, location.href).href }; showAi();
+        };
+        // shortcut: 演示一律用模板视频；接真人照片时把 tpl() 换回 aiGen()（Mac 上的 xmas-ai 后台）
+        if(XS.ai) showAi();
+        else if(XS.me) tpl();
+        else if(false) aiGen().then(ok => { if(!ok) quick(); }).catch(e => { if(root.isConnected){ toast("AI 现在有点忙，先给你做了快速版", "i-sparkle"); quick(); } });
+        else quick();
+        const link = () => `${location.origin}${location.pathname}?gt=${b64e({ g:XS.g, to:XS.to, from:XS.from, lang:XS.lang, msg:XS.msg, custom:XS.custom, av:XS.ai ? XS.ai.url : "" })}#greet`;
+        const txt = () => `${XS.from || "我"} 送你一段圣诞祝福 🎄 Merry Christmas!`;
+        const shareDone = msg => {                          // 每天第一次分享发积分
+          if(S.xmShare !== today()){ S.xmShare = today(); save(); try { reward("圣诞祝福分享", RULES.invite, 0, XS.g); } catch(e){} }
+          toast(msg, "i-share");
+        };
+        $$("[data-xs]", root).forEach(b => b.onclick = async () => {
+          const k = b.dataset.xs, L = link();
+          if(k === "cp"){ try { await navigator.clipboard.writeText(txt() + " " + L); } catch(e){} return shareDone("祝福链接已复制"); }
+          const url = k === "wa" ? `https://wa.me/?text=${encodeURIComponent(txt() + " " + L)}`
+            : k === "tg" ? `https://t.me/share/url?url=${encodeURIComponent(L)}&text=${encodeURIComponent(txt())}`
+            : `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(L)}`;
+          try { window.open(url, "_blank", "noopener"); } catch(e){}
+          shareDone({ wa:"已打开 WhatsApp", tg:"已打开 Telegram", fb:"已打开 Facebook" }[k]);
+        });
+        $("#xmSave", root).onclick = async () => {
+          if(XS.ai){ const a = document.createElement("a"); a.href = XS.ai.blobUrl; a.download = `圣诞祝福-${girl(XS.g).name}-AI.mp4`;   // 模板版保存的是不带字卡的视频
+            document.body.appendChild(a); a.click(); a.remove(); return toast("视频已保存", "i-up"); }
+          if(!xmP) return toast("还在生成，稍等一下", "i-sparkle");
+          const b = $("#xmSave", root); b.disabled = true; b.lastChild.textContent = "正在录制视频…（约 7 秒）";
+          try {
+            const blob = await xmP.record(7);
+            const a = document.createElement("a"); a.href = URL.createObjectURL(blob);
+            a.download = `圣诞祝福-${girl(XS.g).name}.${blob.type.includes("mp4") ? "mp4" : "webm"}`; document.body.appendChild(a); a.click(); a.remove();
+            toast("视频已保存", "i-up");
+          } catch(e){ toast("这个浏览器不支持直接保存，请用分享链接", "i-share"); }
+          b.disabled = false; b.lastChild.textContent = "保存视频到手机";
+        };
+        $("#xmEdit", root).onclick = () => go(2);
+        $("#xmNew", root).onclick = () => go(1);
+      }
+    },
+    leave(){ if(xmP){ xmP.stop(); xmP = null; } }
+  };
+}};
+/* 朋友打开分享链接看到的祝福页 */
+ROUTES.greet = { view(){
+  const cfg = b64d(new URLSearchParams(location.search).get("gt") || "") || { g:"bunny", to:"", from:"", lang:"both", msg:0 };
+  const g = girl(cfg.g);
+  return {
+    flush:true, ghost:true, noTabs:true, tab:"home",
+    bar:`<img class="brandlogo" src="assets/logo/sloyalty-row.png" alt="S Loyalty" onerror="logoFail(this,22)"><span style="margin-left:auto"></span>`,
+    html:`<section class="xm-greet" data-od-id="greet">
+      <canvas id="xgC" width="720" height="1280"></canvas>
+      <div class="xg-c"><b>${esc(cfg.from || "朋友")} 送你一段圣诞祝福</b>
+        <a class="btn btn-pri btn-w" href="#xmas">${ico("i-sparkle")}我也送朋友一段</a>
+        <a class="btn btn-gh btn-w" href="?g=${g.id}#join">认识 ${esc(g.name)}</a></div>
+    </section>`,
+    after(root){
+      const cv = $("#xgC", root);
+      if(!cfg.av) return xmP = xmPlayer(cv, cfg);
+      const v = document.createElement("video"); Object.assign(v, { src:cfg.av, loop:true, muted:true, autoplay:true, playsInline:true, controls:true });
+      v.className = "xm-aiv"; v.setAttribute("playsinline", ""); v.onerror = () => { v.replaceWith(cv); xmP = xmPlayer(cv, cfg); }; cv.replaceWith(v);
+      if(/xmas-ai-/.test(cfg.av)){ v.controls = false; xmCard(v, cfg); }
+    },
+    leave(){ if(xmP){ xmP.stop(); xmP = null; } }
+  };
+}};
+
 ROUTES.me = { view(){
   const vs = S.vouchers || [];
   const ml = memberLv();
@@ -7734,6 +8477,7 @@ ROUTES.me = { view(){
       </div>
     </div>
 
+    <a class="gde-entry xm-me" href="#xmas" data-od-id="me-xmas">${ico("i-gift")}<span><b>圣诞祝福视频</b><small>3 步生成，让她帮你祝福朋友</small></span>${ico("i-next")}</a>
     <a class="gde-entry" href="#guide" data-od-id="me-guide">${ico("i-sparkle")}<span><b>玩法指南</b><small>怎么赚积分、宠女友、换周边</small></span>${ico("i-next")}</a>
     <section class="sec" data-od-id="me-girls">
       <div class="sec-h"><h2 class="h2">我的女友</h2><span class="sm">已解锁 ${mine.length} / ${GIRLS.length}</span></div>
@@ -7869,6 +8613,7 @@ ROUTES.me = { view(){
    ============================================================ */
 const COACH = [
   { sel:'#tabs a[data-tab="girls"]', t:"先选一位 AI 女友", s:`${GIRLS.length} 位虚拟女友，造型和性格都不一样。随时可以更换，已解锁的内容不会消失。` },
+  { sel:'.stg-xm', t:"限时：圣诞祝福视频", s:"放上你的照片，AI 生成你和她一起出镜的圣诞视频，你说出祝福，她挽着你补一句 Merry Christmas，可以直接发给朋友。" },
   { sel:'[data-od-id="home-checkin"]', t:"每天打卡攒积分", s:`打卡 +${RULES.checkin}，亲密游戏每局都计分，单局最多 +${RULES.gameMax}，段位越高倍率越高。` },
   { sel:'#tabs a[data-tab="rewards"]', t:"两套数值，各管各的", s:`娱乐积分解锁内容：短剧单集 ${PRICE.ep}、礼物 ${PRICE.gift}、场景 ${PRICE.bg}、造型 ${TIERS[1].price}–${TIERS[4].price}，也能在「我的」兑换会员福利。亲密经验只累积，升到 Lv.4 解锁她的专属故事。` }
 ];
@@ -7888,11 +8633,7 @@ function drawCoach(){
   let ring = "";
   let cardPos = "top:120px";
   if(el){
-    let r = el.getBoundingClientRect();
-    if(r.top < host.top || r.bottom > host.bottom){
-      el.style.scrollMarginTop = Math.round(host.height * .18) + "px";
-      el.scrollIntoView({ block:"start", behavior:"instant" }); r = el.getBoundingClientRect();
-    }
+    const r = el.getBoundingClientRect();
     const t = r.top - host.top, l = r.left - host.left;
     ring = `<div class="ring" style="left:${l - 6}px;top:${t - 6}px;width:${r.width + 12}px;height:${r.height + 12}px"></div>`;
     cardPos = (t > host.height * 0.5) ? `bottom:${Math.max(16, host.height - t + 18)}px` : `top:${Math.min(t + r.height + 18, host.height - 260)}px`;
@@ -7909,16 +8650,13 @@ function drawCoach(){
           ${coachI === COACH.length - 1 ? (S.coachXp ? "开始体验" : `开始体验 · +${XPR.coach} 亲密`) : "下一步"}</button>
       </div>
     </div>`;
-  const cc = $("#coach .cc"), cr = cc.getBoundingClientRect();
-  if(cr.bottom > host.bottom - 12 || cr.top < host.top + 12)
-    cc.style.cssText = `top:${Math.max(12, Math.min(host.height - cr.height - 12, cr.top - host.top))}px`;
   $("#skip").onclick = () => endCoach(false);
   $("#nextC").onclick = () => { if(coachI === COACH.length - 1) endCoach(true); else { coachI++; drawCoach(); } };
 }
 function endCoach(finished){
   $("#coach").classList.remove("on"); $("#coach").setAttribute("aria-hidden","true"); $("#coach").innerHTML = "";
-  $("#stage").scrollTo({ top:0, behavior:"instant" });
   S.coached = true; save();
+  $("#stage").scrollTo({ top:0, behavior:"smooth" });       // 引导中途滚到了打卡，结束后回到她的大图
   if(finished && !S.coachXp){
     S.coachXp = true; save();
     reward("完成新手引导", 0, XPR.coach);   // bumpBonds 已就地刷新进度条，不要再 render
@@ -7931,7 +8669,7 @@ function endCoach(finished){
 $("#fab").onclick = () => nav("#games");
 if(!location.hash) location.hash = "#home";
 render();
-if(!S.coached){
+if(!S.coached && S.registered){
   setTimeout(() => startCoach(), 620);
   toast(`欢迎加入 · 首次注册 +${RULES.signup} 积分`, "i-crown");
 }
